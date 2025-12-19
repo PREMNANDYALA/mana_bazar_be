@@ -4,6 +4,8 @@ import com.manaBazar.dto.request.OrderRequestDto;
 import com.manaBazar.entity.Orders;
 import com.manaBazar.service.OrdersService;
 import com.manaBazar.utility.ApiResponse;
+
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +20,7 @@ public class OrdersController {
     private final OrdersService ordersService;
 
     @GetMapping("/getAllOrders")
+    @Operation(summary = "Get all orders", description = "Responsible for fetching all orders")
     public ResponseEntity<ApiResponse> getAllOrders() {
 
         List<Orders> orders = ordersService.getAllOrders();
@@ -26,6 +29,7 @@ public class OrdersController {
     }
 
     @GetMapping("/getOrdersById/{id}")
+    @Operation(summary = "Get orders by id", description = "Responsible for fetching orders by id")
     public ResponseEntity<ApiResponse> getOrdersById(@PathVariable Long id) {
 
         Orders orders = ordersService.getOrdersById(id);
@@ -34,6 +38,7 @@ public class OrdersController {
     }
 
     @PostMapping("/createOrders")
+    @Operation(summary = "Create orders", description = "Responsible for creating a new order")
     public ResponseEntity<ApiResponse> createOrders(@RequestBody OrderRequestDto orderRequest) {
 
         Orders createdOrder = ordersService.createOrders(orderRequest);
@@ -42,6 +47,7 @@ public class OrdersController {
     }
 
     @PutMapping("/updateOrderStatus/{id}")
+    @Operation(summary = "Update order status", description = "Responsible for updating an existing order status")
     public ResponseEntity<ApiResponse> updateOrders(@RequestBody OrderRequestDto orderRequest) {
 
         ordersService.updateOrdersStatus(orderRequest);
@@ -50,6 +56,7 @@ public class OrdersController {
     }
 
     @DeleteMapping("/deleteOrders/{id}")
+    @Operation(summary = "Delete orders", description = "Responsible for deleting an existing order")
     public ResponseEntity<ApiResponse> deleteOrders(@PathVariable Long id) {
         ordersService.deleteOrders(id);
         return ResponseEntity.ok(new ApiResponse(200, "SUCCESS", "Orders deleted successfully"));

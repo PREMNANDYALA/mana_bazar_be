@@ -1,12 +1,17 @@
 package com.manaBazar.serviceImpl;
 
+import com.manaBazar.dto.request.ProductsRequestDto;
+import com.manaBazar.entity.ProductType;
 import com.manaBazar.entity.Products;
+import com.manaBazar.exceptions.BadRequestException;
 import com.manaBazar.exceptions.EntityNotFoundException;
 import com.manaBazar.repository.ProductsRepository;
+import com.manaBazar.service.ProductTypeService;
 import com.manaBazar.service.ProductsService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -17,6 +22,8 @@ import java.util.List;
 public class ProductsServiceImpl implements ProductsService {
 
     private final ProductsRepository productsRepository;
+
+    private final ProductTypeService productTypeService;
 
     @Override
     public List<Products> getAllProducts() {
@@ -38,28 +45,48 @@ public class ProductsServiceImpl implements ProductsService {
     }
 
     @Override
-    public Products createProducts(Products products) {
+    public Products createProducts(ProductsRequestDto productRequest) {
 
-        log.info("Creating product: {}", products);
+        log.info("Creating product: {}", productRequest);
 
-        return productsRepository.save(products);
+        ProductType productType = productTypeService.getProductTypeById(productRequest.getProductTypeId());
+
+        Products product = new Products();
+
+        BeanUtils.copyProperties(productRequest, product);
+
+        product.setProductType(productType);
+
+        return productsRepository.save(product);
     }
 
     @Override
-    public Products updateProducts(Integer id, Products products) {
+    public Products updateProducts(ProductsRequestDto productsRequest) {
 
-        log.info("Updating product with id: {}", id);
+        log.info("Updating product with id: {}", productsRequest.getProductId());
 
-        getProductById(id);
+        if (productsRequest.getProductId() == null) {
+            log.warn("Product ID is null");
+            throw new BadRequestException("Product ID is required");
+        }
 
-        products.setProductId(id);
+        Products products = getProductById(productsRequest.getProductId());
+
+        if (productsRequest.getProductTypeId() != products.getProductType().getProductTypeId()) {
+            ProductType productType = productTypeService.getProductTypeById(productsRequest.getProductTypeId());
+            products.setProductType(productType);
+        }
+
+        BeanUtils.copyProperties(productsRequest, products);
 
         return productsRepository.save(products);
     }
 
     @Override
     public void deleteProducts(Integer id) {
+
         log.info("Deleting product with id: {}", id);
+
         productsRepository.deleteById(id);
     }
 }

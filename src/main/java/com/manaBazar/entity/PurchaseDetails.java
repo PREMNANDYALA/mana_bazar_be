@@ -12,7 +12,7 @@ public class PurchaseDetails extends AuditableEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long purchaseId;
+    private Long purchaseDetailsId;
 
     @ManyToOne
     @JoinColumn(name = "purchase_id")

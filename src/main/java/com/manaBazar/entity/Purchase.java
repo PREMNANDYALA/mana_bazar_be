@@ -21,7 +21,7 @@ public class Purchase extends AuditableEntity {
     private LocalDateTime purchaseDate;
 
     @ManyToOne
-    @Column(name = "seller_id")
+    @JoinColumn(name = "seller_id")
     private SellerDetails sellerDetails;
 
     @OneToMany(mappedBy = "purchase")

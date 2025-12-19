@@ -52,7 +52,8 @@ public class DeliveryPartnerServiceImpl implements DeliveryPartnerService {
 
         log.info("Creating delivery partner");
 
-        User user = userService.registerUser(deliveryPartnerRequest.getDeliveryPartnerMobileNumber(),
+        User user = userService.registerUser(deliveryPartnerRequest.getDeliveryPartnerName(),
+                deliveryPartnerRequest.getDeliveryPartnerMobileNumber(),
                 deliveryPartnerRequest.getDeliveryPartnerEmail(),
                 deliveryPartnerRequest.getDeliveryPartnerPassword(), Role.DELIVERY_PARTNER);
 

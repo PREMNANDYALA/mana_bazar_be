@@ -1,0 +1,31 @@
+package com.manaBazar.dto.request;
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class StoreRequestDto {
+
+    private Integer storeId;
+
+    @NotBlank(message = "Store name is required")
+    private String storeName;
+
+    @NotBlank(message = "Store contact number is required")
+    private String storeContactNumber;
+
+    @NotBlank(message = "Address line 1 is required")
+    private String addressLine1;
+
+    private String addressLine2;
+
+    @NotBlank(message = "City is required")
+    private String city;
+
+    @NotBlank(message = "State is required")
+    private String state;
+
+    @NotBlank(message = "Pin code is required")
+    private String pinCode;
+
+}

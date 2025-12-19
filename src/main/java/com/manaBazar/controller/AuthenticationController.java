@@ -1,7 +1,7 @@
 package com.manaBazar.controller;
 
-import com.manaBazar.dto.LoginResponseDto;
 import com.manaBazar.dto.request.LoginRequestDto;
+import com.manaBazar.dto.response.LoginResponseDto;
 import com.manaBazar.service.AuthenticationService;
 import com.manaBazar.service.UserService;
 import com.manaBazar.utility.ApiResponse;

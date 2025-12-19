@@ -1,5 +1,6 @@
 package com.manaBazar.service;
 
+import com.manaBazar.dto.request.ProductsRequestDto;
 import com.manaBazar.entity.Products;
 import java.util.List;
 
@@ -9,9 +10,9 @@ public interface ProductsService {
 
     Products getProductById(Integer id);
 
-    Products createProducts(Products products);
+    Products createProducts(ProductsRequestDto productsRequest);
 
-    Products updateProducts(Integer id, Products products);
+    Products updateProducts(ProductsRequestDto productsRequest);
 
     void deleteProducts(Integer id);
 }

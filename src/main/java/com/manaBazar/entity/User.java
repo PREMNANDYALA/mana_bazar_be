@@ -20,6 +20,9 @@ public class User extends AuditableEntity implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "name", nullable = false)
+    private String name;
+
     @Column(name = "mobile_number", unique = true, length = 10, nullable = false)
     private String mobileNumber;
 
@@ -32,9 +35,6 @@ public class User extends AuditableEntity implements UserDetails {
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
     private Role role;
-
-    @Column(name = "is_first_time_login", nullable = false)
-    private boolean isFirstTimeLogin;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

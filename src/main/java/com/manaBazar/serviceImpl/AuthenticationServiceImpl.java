@@ -1,8 +1,8 @@
 package com.manaBazar.serviceImpl;
 
 import com.manaBazar.config.JwtService;
-import com.manaBazar.dto.LoginResponseDto;
 import com.manaBazar.dto.request.LoginRequestDto;
+import com.manaBazar.dto.response.LoginResponseDto;
 import com.manaBazar.entity.User;
 import com.manaBazar.service.AuthenticationService;
 import com.manaBazar.service.UserService;
@@ -33,6 +33,12 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         LoginResponseDto loginResponse = new LoginResponseDto();
 
         loginResponse.setToken(token);
+
+        loginResponse.setName(user.getName());
+
+        loginResponse.setUserName(user.getMobileNumber());
+
+        loginResponse.setRole(user.getRole());
 
         return loginResponse;
     }

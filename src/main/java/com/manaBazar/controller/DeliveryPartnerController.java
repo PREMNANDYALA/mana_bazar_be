@@ -4,6 +4,8 @@ import com.manaBazar.dto.request.DeliveryPartnerRequestDto;
 import com.manaBazar.entity.DeliveryPartner;
 import com.manaBazar.service.DeliveryPartnerService;
 import com.manaBazar.utility.ApiResponse;
+
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,6 +20,7 @@ public class DeliveryPartnerController {
     private final DeliveryPartnerService deliveryPartnerService;
 
     @GetMapping("/getAllDeliveryPartners")
+    @Operation(summary = "Get all delivery partners", description = "Responsible for fetching all delivery partners")
     public ResponseEntity<ApiResponse> getAllDeliveryPartners() {
 
         List<DeliveryPartner> deliveryPartners = deliveryPartnerService.getAllDeliveryPartners();
@@ -27,6 +30,7 @@ public class DeliveryPartnerController {
     }
 
     @GetMapping("/getDeliveryPartnerById/{id}")
+    @Operation(summary = "Get delivery partner by id", description = "Responsible for fetching delivery partner by id")
     public ResponseEntity<ApiResponse> getDeliveryPartnerById(@PathVariable Integer id) {
 
         DeliveryPartner deliveryPartner = deliveryPartnerService.getDeliveryPartnerById(id);
@@ -36,6 +40,7 @@ public class DeliveryPartnerController {
     }
 
     @PostMapping("/createDeliveryPartner")
+    @Operation(summary = "Create delivery partner", description = "Responsible for creating a new delivery partner")
     public ResponseEntity<ApiResponse> createDeliveryPartner(
             @RequestBody DeliveryPartnerRequestDto deliveryPartnerRequest) {
 
@@ -46,6 +51,7 @@ public class DeliveryPartnerController {
     }
 
     @PutMapping("/updateDeliveryPartner")
+    @Operation(summary = "Update delivery partner", description = "Responsible for updating an existing delivery partner")
     public ResponseEntity<ApiResponse> updateDeliveryPartner(
             @RequestBody DeliveryPartnerRequestDto deliveryPartnerRequest) {
 
@@ -56,6 +62,7 @@ public class DeliveryPartnerController {
     }
 
     @DeleteMapping("/deleteDeliveryPartner/{id}")
+    @Operation(summary = "Delete delivery partner", description = "Responsible for deleting an existing delivery partner")
     public ResponseEntity<ApiResponse> deleteDeliveryPartner(@PathVariable Integer id) {
 
         deliveryPartnerService.deleteDeliveryPartner(id);

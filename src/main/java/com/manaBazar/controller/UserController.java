@@ -3,6 +3,8 @@ package com.manaBazar.controller;
 import com.manaBazar.entity.User;
 import com.manaBazar.service.UserService;
 import com.manaBazar.utility.ApiResponse;
+
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -17,6 +19,7 @@ public class UserController {
     private final UserService userService;
 
     @GetMapping("/getAllUsers")
+    @Operation(summary = "Get all users", description = "Responsible for fetching all users")
     public ResponseEntity<ApiResponse> getAllUsers() {
 
         List<User> users = userService.getAllUsers();
@@ -25,6 +28,7 @@ public class UserController {
     }
 
     @GetMapping("/getUserById/{id}")
+    @Operation(summary = "Get user by id", description = "Responsible for fetching user by id")
     public ResponseEntity<ApiResponse> getUserById(@PathVariable Long id) {
 
         User user = userService.getUserById(id);

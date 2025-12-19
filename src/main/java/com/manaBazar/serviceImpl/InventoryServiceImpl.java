@@ -1,13 +1,20 @@
 package com.manaBazar.serviceImpl;
 
-import com.manaBazar.dto.request.InventoryItemRequestDto;
 import com.manaBazar.dto.request.InventoryRequestDto;
+import com.manaBazar.dto.response.InventoryItemResponseDto;
+import com.manaBazar.dto.response.ProductInventoryResponseDto;
+import com.manaBazar.dto.response.StoreInventoryResponseDto;
 import com.manaBazar.entity.Inventory;
 import com.manaBazar.entity.InventoryItem;
 import com.manaBazar.entity.Products;
+import com.manaBazar.entity.Stores;
+import com.manaBazar.exceptions.BadRequestException;
+import com.manaBazar.exceptions.EntityNotFoundException;
+import com.manaBazar.exceptions.ResourceNotFoundException;
 import com.manaBazar.repository.InventoryRepository;
 import com.manaBazar.service.InventoryService;
 import com.manaBazar.service.ProductsService;
+import com.manaBazar.service.StoresService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
@@ -25,6 +32,8 @@ public class InventoryServiceImpl implements InventoryService {
     private final InventoryRepository inventoryRepository;
 
     private final ProductsService productService;
+
+    private final StoresService storeService;
 
     @Override
     public List<Inventory> getAllInventories() {
@@ -46,11 +55,13 @@ public class InventoryServiceImpl implements InventoryService {
     }
 
     @Override
-    public Inventory createInventory(InventoryRequestDto inventoryRequest) {
+    public void createInventory(InventoryRequestDto inventoryRequest) {
 
         log.info("Creating inventory : " + inventoryRequest);
 
         Products product = productService.getProductById(inventoryRequest.getProductId());
+
+        Stores store = storeService.getStoresById(inventoryRequest.getStoreId());
 
         Inventory inventory = new Inventory();
 
@@ -58,20 +69,25 @@ public class InventoryServiceImpl implements InventoryService {
 
         inventory.setProduct(product);
 
+        inventory.setStore(store);
+
         if (inventoryRequest.getInventoryItems() != null) {
-            List<InventoryItem> items = getInventoryItems(inventoryRequest.getInventoryItems());
+            List<InventoryItem> items = inventoryRequest.getInventoryItems()
+                    .stream()
+                    .map(dto -> {
+                        InventoryItem item = new InventoryItem();
+
+                        BeanUtils.copyProperties(dto, item);
+
+                        item.setInventory(inventory);
+
+                        return item;
+                    })
+                    .toList();
+
             inventory.setInventoryItems(items);
         }
-        return inventoryRepository.save(inventory);
-    }
-
-    private List<InventoryItem> getInventoryItems(List<InventoryItemRequestDto> inventoryItems) {
-        return inventoryItems.stream()
-                .map(inventoryItem -> {
-                    InventoryItem item = new InventoryItem();
-                    BeanUtils.copyProperties(inventoryItem, item);
-                    return item;
-                }).toList();
+        inventoryRepository.save(inventory);
     }
 
     @Override
@@ -81,7 +97,7 @@ public class InventoryServiceImpl implements InventoryService {
 
             log.error("Inventory ID is empty");
 
-            throw new RuntimeException("Inventory ID is required");
+            throw new EntityNotFoundException("Inventory ID is required");
         }
 
         log.info("Updating inventory with id: " + inventoryRequest.getInventoryId());
@@ -100,4 +116,52 @@ public class InventoryServiceImpl implements InventoryService {
 
         inventoryRepository.deleteById(id);
     }
+
+    @Override
+    public StoreInventoryResponseDto getInventoryByStoreId(Integer storeId) {
+
+        if (storeId == null) {
+            log.error("Store ID is null");
+            throw new BadRequestException("Store ID is required");
+        }
+
+        log.info("Fetching inventory by store ID: {}", storeId);
+
+        List<Inventory> storeInventories = inventoryRepository.getInventoryByStoreId(storeId);
+
+        if (storeInventories.isEmpty()) {
+            throw new ResourceNotFoundException("No inventory found for store");
+        }
+
+        return convertToStoreInventoryResponseDto(storeInventories);
+    }
+
+    private StoreInventoryResponseDto convertToStoreInventoryResponseDto(List<Inventory> inventories) {
+
+        Stores store = inventories.get(0).getStore();
+
+        List<ProductInventoryResponseDto> productInventory = inventories.stream().map(inventory -> {
+
+            List<InventoryItemResponseDto> inventoryItems = inventory.getInventoryItems()
+                    .stream().map(item -> new InventoryItemResponseDto(
+                            item.getInventoryItemId(),
+                            item.getUnitType(),
+                            item.getQuantity(),
+                            item.getPrice(),
+                            item.getMinQuantity(),
+                            item.getMaxQuantity(),
+                            item.isEnabled()))
+                    .toList();
+
+            return new ProductInventoryResponseDto(
+                    inventory.getInventoryId(),
+                    inventory.getProduct().getProductId(),
+                    inventory.getProduct().getProductName(),
+                    inventory.isAvailable(),
+                    inventoryItems);
+        }).toList();
+
+        return new StoreInventoryResponseDto(store.getStoreId(), store.getStoreName(), productInventory);
+    }
+
 }

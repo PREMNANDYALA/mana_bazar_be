@@ -20,4 +20,7 @@ public class Stores extends Address {
     @Column(name = "store_contact_number")
     private String storeContactNumber;
 
+    @Column(name = "store_email")
+    private String storeEmail;
+
 }

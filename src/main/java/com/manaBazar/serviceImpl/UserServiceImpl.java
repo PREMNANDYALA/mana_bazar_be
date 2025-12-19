@@ -24,7 +24,7 @@ public class UserServiceImpl implements UserService {
 
     private final PasswordEncoder passwordEncoder;
 
-    public User registerUser(String mobileNumber, String email, String password, Role role) {
+    public User registerUser(String name, String mobileNumber, String email, String password, Role role) {
 
         Optional<User> user = userRepository.findByMobileNumber(mobileNumber);
 
@@ -35,11 +35,15 @@ public class UserServiceImpl implements UserService {
 
         User registerNewUser = new User();
 
+        registerNewUser.setName(name);
+
         registerNewUser.setMobileNumber(mobileNumber);
 
         registerNewUser.setEmail(email);
 
         registerNewUser.setPassword(passwordEncoder.encode(password));
+
+        registerNewUser.setRole(role);
 
         return userRepository.save(registerNewUser);
 

@@ -7,7 +7,7 @@ import com.manaBazar.enums.Role;
 
 public interface UserService {
 
-    User registerUser(String mobileNumber, String email, String password, Role role);
+    User registerUser(String name, String mobileNumber, String email, String password, Role role);
 
     User getUserByMobileNumber(String mobileNumber);
 

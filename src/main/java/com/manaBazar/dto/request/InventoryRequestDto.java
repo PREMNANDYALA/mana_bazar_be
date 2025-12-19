@@ -19,7 +19,6 @@ public class InventoryRequestDto {
     @NotBlank(message = "Availability is required")
     private boolean isAvailable;
 
-    @NotBlank(message = "Inventory items are required")
     private List<InventoryItemRequestDto> inventoryItems;
 
 }

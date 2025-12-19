@@ -1,5 +1,6 @@
 package com.manaBazar.entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.manaBazar.enums.UnitType;
 
 import jakarta.persistence.Column;
@@ -30,6 +31,7 @@ public class InventoryItem extends AuditableEntity {
 
     @ManyToOne
     @JoinColumn(name = "inventory_id", nullable = false)
+    @JsonBackReference
     private Inventory inventory;
 
     @Column(name = "unit_type", nullable = false)

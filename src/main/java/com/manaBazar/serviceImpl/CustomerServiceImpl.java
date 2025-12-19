@@ -52,7 +52,8 @@ public class CustomerServiceImpl implements CustomerService {
 
         log.info("Creating customer: {}", customerRequest);
 
-        User user = userService.registerUser(customerRequest.getCustomerMobileNumber(),
+        User user = userService.registerUser(customerRequest.getCustomerName(),
+                customerRequest.getCustomerMobileNumber(),
                 customerRequest.getCustomerEmail(),
                 customerRequest.getPassword(), Role.CUSTOMER);
 

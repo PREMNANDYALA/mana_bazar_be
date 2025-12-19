@@ -1,5 +1,6 @@
 package com.manaBazar.serviceImpl;
 
+import com.manaBazar.dto.request.ProductTypeRequestDto;
 import com.manaBazar.entity.ProductType;
 import com.manaBazar.exceptions.EntityNotFoundException;
 import com.manaBazar.repository.ProductTypeRepository;
@@ -7,6 +8,7 @@ import com.manaBazar.service.ProductTypeService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.log4j.Log4j2;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -36,23 +38,27 @@ public class ProductTypeServiceImpl implements ProductTypeService {
     }
 
     @Override
-    public ProductType createProductType(ProductType productType) {
+    public ProductType createProductType(ProductTypeRequestDto productTypeRequest) {
 
-        log.info("Creating product type: {}", productType);
+        log.info("Creating product type: {}", productTypeRequest);
+
+        ProductType productType = new ProductType();
+
+        BeanUtils.copyProperties(productTypeRequest, productType);
 
         return productTypeRepository.save(productType);
     }
 
     @Override
-    public ProductType updateProductType(Integer id, ProductType productType) {
+    public ProductType updateProductType(ProductTypeRequestDto productTypeRequest) {
 
-        log.info("Updating product type: {}", productType);
+        log.info("Updating product type: {}", productTypeRequest);
 
-        getProductTypeById(id);
+        ProductType existingProductType = getProductTypeById(productTypeRequest.getProductTypeId());
 
-        productType.setProductTypeId(id);
+        BeanUtils.copyProperties(productTypeRequest, existingProductType);
 
-        return productTypeRepository.save(productType);
+        return productTypeRepository.save(existingProductType);
     }
 
     @Override

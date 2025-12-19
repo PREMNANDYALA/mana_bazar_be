@@ -1,8 +1,11 @@
 package com.manaBazar.controller;
 
+import com.manaBazar.dto.request.ProductsRequestDto;
 import com.manaBazar.entity.Products;
 import com.manaBazar.service.ProductsService;
 import com.manaBazar.utility.ApiResponse;
+
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.http.HttpStatus;
@@ -12,7 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/products")
+@RequestMapping("/product")
 @RequiredArgsConstructor
 public class ProductsController {
 
@@ -37,18 +40,18 @@ public class ProductsController {
     }
 
     @PostMapping("/createProduct")
-    public ResponseEntity<ApiResponse> createProducts(@RequestBody Products products) {
+    public ResponseEntity<ApiResponse> createProducts(@Valid @RequestBody ProductsRequestDto productsRequestDto) {
 
-        Products createdProducts = productsService.createProducts(products);
+        Products createdProducts = productsService.createProducts(productsRequestDto);
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(new ApiResponse(200, "SUCCESS", "Product created successfully", createdProducts));
     }
 
     @PutMapping("updateProduct/{id}")
-    public ResponseEntity<ApiResponse> updateProducts(@PathVariable Integer id, @RequestBody Products products) {
+    public ResponseEntity<ApiResponse> updateProducts(@Valid @RequestBody ProductsRequestDto productsRequest) {
 
-        Products updatedProducts = productsService.updateProducts(id, products);
+        Products updatedProducts = productsService.updateProducts(productsRequest);
 
         return ResponseEntity.status(HttpStatus.OK)
                 .body(new ApiResponse(200, "SUCCESS", "Product updated successfully", updatedProducts));

@@ -20,14 +20,8 @@ public class Customer extends AuditableEntity {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    @Column(name = "customer_first_name", nullable = false)
-    private String firstName;
-
-    @Column(name = "customer_middle_name")
-    private String middleName;
-
-    @Column(name = "customer_last_name")
-    private String lastName;
+    @Column(name = "customer_name", nullable = false)
+    private String customerName;
 
     @Column(name = "customer_mobile_number", nullable = false)
     private String customerMobileNumber;
